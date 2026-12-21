@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# 下载的数据与权重不进代码仓（见 data/README.md）
+data/loomia-mini/
+data/minimind/
+weights/
+*.pt

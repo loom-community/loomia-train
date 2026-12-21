@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loomia-train"
+version = "0.1.0"
+description = "Train loomia from scratch: data download, pretraining, SFT and PEFT in their simplest core form"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    # 模型本体；本体发 tag 后改钉 tag（见 DESIGN.md 第 7 节）
+    "loomia @ git+https://github.com/loom-community/loomia@main",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

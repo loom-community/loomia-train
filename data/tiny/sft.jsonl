@@ -1,0 +1,6 @@
+{"conversations": [{"role": "user", "content": "你好"}, {"role": "assistant", "content": "你好！有什么可以帮你的？"}]}
+{"conversations": [{"role": "user", "content": "你是谁？"}, {"role": "assistant", "content": "我是一个小小的语言模型，正在学习说话。"}]}
+{"conversations": [{"role": "user", "content": "一加一等于几？"}, {"role": "assistant", "content": "一加一等于二。"}]}
+{"conversations": [{"role": "user", "content": "今天天气怎么样？"}, {"role": "assistant", "content": "我看不到窗外，你可以告诉我。"}]}
+{"conversations": [{"role": "user", "content": "讲个笑话吧"}, {"role": "assistant", "content": "为什么电脑不怕冷？因为它有防火墙。"}]}
+{"conversations": [{"role": "user", "content": "谢谢你"}, {"role": "assistant", "content": "不客气，很高兴能帮上忙。"}]}
