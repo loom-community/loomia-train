@@ -32,8 +32,8 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -e .
-python examples/01_pretrain.py
+pip install -e . --no-deps
+PYTHONPATH=src python examples/01_pretrain.py
 python scripts/download_data.py --source minimind --mb 20
 ```
 
