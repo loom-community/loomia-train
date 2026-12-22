@@ -16,8 +16,7 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 
 ## 状态
 
-🚧 骨架阶段：设计已定版（见 [DESIGN.md](DESIGN.md)），训练代码按下面四篇逐篇落地，
-每篇一个可运行里程碑、打一个 tag（`train-ep01`…）。
+✅ 训练 01 预训练已落地（训练代码、tiny example、下载转换与测试）；后续篇章仍在规划。
 
 - **训练 01 预训练**：数据三档与下载 → 手写训练循环（随机 batch、label 右移、
   cross-entropy、AdamW、梯度裁剪）→ 先过拟合一个 batch，再训出基座权重
@@ -28,6 +27,17 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 
 删掉：分布式与混合精度、学习率调度器全家桶、断点续训、实验追踪、评测基准、
 多轮对话 / system prompt / tool call / packing、QLoRA / rsLoRA / DoRA / PEFT 库兼容。
+
+## 快速开始
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e .
+python examples/01_pretrain.py
+python scripts/download_data.py --source minimind --mb 20
+```
+
+默认 tiny 样本无需下载；MiniMind 数据含混合协议（包括 CC-BY-NC），仅供学习、不再分发。
 
 ## 数据与权重（规划）
 

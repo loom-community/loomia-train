@@ -12,8 +12,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # 骨架阶段冒烟不依赖 torch/loomia；训练代码落地后改为装 CPU torch + 完整依赖
-      - name: Install package (skeleton, no deps)
+      - name: Install CPU torch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install loomia
+        run: pip install "loomia @ git+https://github.com/loom-community/loomia@main"
+      - name: Install package
         run: pip install -e . --no-deps
       - name: Run tests
-        run: python -m unittest discover -s tests -v
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Run pretraining example
+        run: PYTHONPATH=src python examples/01_pretrain.py --steps 2
