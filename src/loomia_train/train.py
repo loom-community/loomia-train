@@ -27,7 +27,9 @@ def train(
         x, y = get_batch()
         optimizer.zero_grad(set_to_none=True)
         logits = model(x)  # forward 只负责给出 logits，标签右移在数据层完成
-        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y.reshape(-1))
+        loss = F.cross_entropy(
+            logits.reshape(-1, logits.size(-1)), y.reshape(-1), ignore_index=-100
+        )
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm)
         optimizer.step()

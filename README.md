@@ -16,7 +16,7 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 
 ## 状态
 
-✅ 训练 01 预训练已落地（训练代码、tiny example、下载转换与测试）；后续篇章仍在规划。
+✅ 训练 01 预训练与训练 02 SFT 全参微调已落地（训练代码、tiny example、下载转换与测试）。
 
 - **训练 01 预训练**：数据三档与下载 → 手写训练循环（随机 batch、label 右移、
   cross-entropy、AdamW、梯度裁剪）→ 先过拟合一个 batch，再训出基座权重
@@ -34,7 +34,8 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e . --no-deps
 PYTHONPATH=src python examples/01_pretrain.py
-python scripts/download_data.py --source minimind --mb 20
+PYTHONPATH=src python examples/02_sft.py
+python scripts/download_data.py --source minimind --kind sft --mb 5
 ```
 
 默认 tiny 样本无需下载；MiniMind 数据含混合协议（包括 CC-BY-NC），仅供学习、不再分发。

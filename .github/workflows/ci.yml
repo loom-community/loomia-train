@@ -22,3 +22,5 @@ jobs:
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Run pretraining example
         run: PYTHONPATH=src python examples/01_pretrain.py --steps 2
+      - name: Run SFT example
+        run: PYTHONPATH=src python examples/02_sft.py --steps 2
