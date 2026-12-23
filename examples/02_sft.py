@@ -6,7 +6,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, "/data/disk/loomia/src")
 
 import torch
 from loomia import Config, GPT, generate, load, save
@@ -33,12 +32,13 @@ def main(argv=None):
 
     torch.manual_seed(args.seed)
     cfg = Config(d_model=64, n_layer=2, n_head=4, ctx_len=128, ffn_dim=176)
-    data = SFTData(args.data, cfg.ctx_len, args.seed)
+    data = SFTData(args.data, cfg.ctx_len, args.seed, holdout=1)
     model = load(args.base) if args.base else GPT(cfg)
-    print(f"SFT 样本：{len(data.samples)}，跳过：{data.skipped}（{data.skip_reasons}）")
+    print(f"SFT 样本：{len(data.samples)}，留出：{len(data.val_samples)}，跳过：{data.skipped}（{data.skip_reasons}）")
     print(f"训练前：{shown(model, args.seed)!r}")
     history = train(model, lambda: data.batch(args.batch_size), args.steps, args.lr, args.seed,
-                    log_every=max(1, args.steps // 2))
+                    log_every=max(1, args.steps // 2),
+                    val_batch=lambda: data.val_batch(args.batch_size))
     print(f"训练后：{shown(model, args.seed)!r}")
     print(f"loss 首尾：{history[0]:.4f} -> {history[-1]:.4f}")
     print("说明：这个 tiny byte 模型主要学习问答格式，不代表真正理解或具备助手能力。")

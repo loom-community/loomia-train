@@ -6,6 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+
+import torch
 from loomia import Config, GPT, generate, load, save
 from loomia_train.data import PretrainData
 from loomia_train.train import train
@@ -21,9 +23,9 @@ def main(argv=None):
     parser.add_argument("--out", default=str(ROOT / "weights/base.pt"))
     args = parser.parse_args(argv)
 
-    torch = __import__("torch")
     torch.manual_seed(args.seed)
-    cfg = Config(d_model=64, n_layer=2, n_head=4, ctx_len=64, ffn_dim=176)
+    # ctx_len 与 examples/02_sft.py 保持一致：02 会 --base 加载这里产出的权重
+    cfg = Config(d_model=64, n_layer=2, n_head=4, ctx_len=128, ffn_dim=176)
     data = PretrainData(args.data, cfg.ctx_len, args.seed)
     model = GPT(cfg)
     fixed = data.batch(args.batch_size)
