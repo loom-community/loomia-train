@@ -24,3 +24,9 @@ jobs:
         run: PYTHONPATH=src python examples/01_pretrain.py --steps 2
       - name: Run SFT example
         run: PYTHONPATH=src python examples/02_sft.py --steps 2
+      - name: Run LoRA example
+        run: PYTHONPATH=src python examples/03_lora.py --steps 2 --base weights/base.pt
+      - name: Run PEFT comparison example
+        run: PYTHONPATH=src python examples/04_peft.py --steps 2 --base weights/base.pt
+      - name: Run chat.py across all weight versions
+        run: python chat.py --weights all --max-new-tokens 8

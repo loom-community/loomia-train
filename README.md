@@ -16,7 +16,7 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 
 ## 状态
 
-✅ 训练 01 预训练与训练 02 SFT 全参微调已落地（训练代码、tiny example、下载转换与测试）。
+✅ 训练 01–04 全部落地（训练代码、tiny example、下载转换与测试），`chat.py` 可对比五个版本。
 
 - **训练 01 预训练**：数据三档与下载 → 手写训练循环（随机 batch、label 右移、
   cross-entropy、AdamW、梯度裁剪）→ 先过拟合一个 batch，再训出基座权重
@@ -24,6 +24,10 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 - **训练 03 PEFT · LoRA**：低秩旁路只替换注意力 Q/V（rank=4），训完合并回原权重
 - **训练 04 PEFT · Adapter 与 Prefix-Tuning**：两条加参数路线 + PEFT 全景对照表
   （BitFit / IA3 只讲不实现）；四种方法同基座、同数据、同步数对照
+
+尚未落地：loomia-mini 数据包与双源 sha256 下载（`download_data.py --source loomia-mini`
+会直接提示未发布）、`scripts/download_weights.py`（权重未发布，暂无真实 URL）、
+`docs/` 教程正本（按发布铁律走草稿评审）。
 
 删掉：分布式与混合精度、学习率调度器全家桶、断点续训、实验追踪、评测基准、
 多轮对话 / system prompt / tool call / packing、QLoRA / rsLoRA / DoRA / PEFT 库兼容。
@@ -34,11 +38,16 @@ loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让�
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e . --no-deps
 PYTHONPATH=src python examples/01_pretrain.py
-PYTHONPATH=src python examples/02_sft.py
+PYTHONPATH=src python examples/02_sft.py --base weights/base.pt
+PYTHONPATH=src python examples/03_lora.py --base weights/base.pt
+PYTHONPATH=src python examples/04_peft.py --base weights/base.pt
+python chat.py --weights all
 python scripts/download_data.py --source minimind --kind sft --mb 5
 ```
 
 默认 tiny 样本无需下载；MiniMind 数据含混合协议（包括 CC-BY-NC），仅供学习、不再分发。
+四个 example 串成一条链：01 产出 `weights/base.pt`，02/03/04 都从它出发，
+保证「同基座、同数据、同步骤」的对照公平性；`chat.py` 再并排对比五份产出。
 
 ## 数据与权重（规划）
 
@@ -52,7 +61,10 @@ python scripts/download_data.py --source minimind --kind sft --mb 5
 
 训练好的权重（基座 / 全参 SFT / 三种 PEFT 各一份，约 6–12MB）将发布在
 GitHub Releases 并做 ModelScope / HuggingFace 镜像，附配置、数据版本与训练日志；
-`chat.py` 一条命令加载对比各版本。
+`chat.py` 一条命令加载对比各版本（发布前先用 examples 在本地训出这五份）。
+PEFT 三种方法各自保存增量：LoRA 是 A/B 张量（另发布合并版普通权重），
+Adapter 是 down/up 权重，Prefix 是一份 `(n_layer, 2, n_head, 8, head_dim)` 张量，
+都带方法配置与基座引用，加载时需要同一份基座。
 
 诚实口径：3M 参数、上下文 256 bytes（约 85 个汉字）的模型，训完是格式学习 +
 学舌式接话，不是可用助手。本仓库教的是训练机制，不是效果。
