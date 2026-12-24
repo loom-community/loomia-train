@@ -9,7 +9,7 @@
 > (LoRA / Adapter / Prefix-Tuning), each in its simplest core form, plus
 > downloadable trained weights.
 
-loomia 与 [LOOM](https://github.com/loom-community/loom) 同源同目的：让用户快速入门、
+loomia 与 [LOOM](https://github.com/loom-community/loom)（Loop Orchestration & Operations Management）同源同目的：让用户快速入门、
 从零复现。loomia 本体只保留模型框架（tokenizer、结构、生成、权重存取），
 **一切训练内容都在本仓库**。判断任何部件去留只问一句：
 删掉它，读者还能不能理解并复现训练？能，就删。
