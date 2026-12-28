@@ -58,7 +58,6 @@ python scripts/download_data.py --source minimind --kind sft --mb 5
 
 默认 tiny 样本无需下载。四个核心 example 串成一条链：01 产出 `weights/base.pt`，02/03/04 都从
 它出发，保证「同基座、同数据、同步数」的对照公平性；`chat.py` 再并排对比五份产出。
-MiniMind 数据含混合协议（包括 CC-BY-NC），仅供学习、不再分发。
 
 ### 全量数据与 RL 泛化
 
@@ -91,6 +90,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 CI（`.github/workflows/ci.yml`）安装 CPU 版 torch 与 `loomia`，跑单元测试，用两步预算实跑
 example 01–04，并执行 `chat.py --weights all`。
+当前共 41 个测试。
 
 ## 数据与权重
 

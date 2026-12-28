@@ -106,6 +106,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 CI (`.github/workflows/ci.yml`) installs CPU torch and `loomia`, runs the unit tests, runs
 examples 01–04 with a two-step budget, and runs `chat.py --weights all`.
+The suite currently has 41 tests.
 
 ## Data and weights
 
